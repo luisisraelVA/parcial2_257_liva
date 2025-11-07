@@ -30,6 +30,10 @@ export class Programa {
   fechaInicio: Date;
   @Column('varchar', { length: 20 })
   estado: string;
+
+  @Column('varchar', { length: 100 })
+  areaConocimiento: string;
+
   @CreateDateColumn({ name: 'fecha_creacion' })
   fechaCreacion: Date;
 

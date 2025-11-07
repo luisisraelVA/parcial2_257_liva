@@ -15,6 +15,13 @@ export enum ProgramaEstado {
   CURSO = 'En curso',
   FINALIZADO = 'Finalizado',
 }
+
+export enum ProgramaArea {
+  DERECHO = 'Derecho',
+  INGENIERIA = 'Ingenieria',
+  ECONOMIA = 'Economia',
+  SALUD = 'Salud',
+}
 export class CreateProgramaDto {
   @ApiProperty()
   @IsDefined({ message: 'El campo id de nivel academico debe estar definido' })
@@ -77,4 +84,13 @@ export class CreateProgramaDto {
     ).join(', ')}`,
   })
   estado: ProgramaEstado;
+
+  @ApiProperty({ enum: ProgramaArea })
+  @IsNotEmpty({ message: 'El campo area Programa es obligatorio' })
+  @IsEnum(ProgramaArea, {
+    message: `El campo estado debe ser uno de los siguientes valores: ${Object.values(
+      ProgramaArea,
+    ).join(', ')}`,
+  })
+   areaConocimiento: ProgramaArea;
 }

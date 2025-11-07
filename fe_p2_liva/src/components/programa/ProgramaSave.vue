@@ -39,6 +39,13 @@ const opcionesEstado = [
   { id: 'FINALIZADO', estados: 'Finalizado' },
 ]
 
+const opcionesArea = [
+  { id: 'DERECHO', areas: 'Derecho' },
+  { id: 'INGENIERIA', areas: 'Ingenieria' },
+  { id: 'ECONOMIA', areas: 'Economia' },
+  { id: 'SALUD', areas: 'Salud' },
+]
+
 async function handleSave() {
   try {
     const body = {
@@ -50,6 +57,7 @@ async function handleSave() {
       costo: programa.value.costo,
       fechaInicio: programa.value.fechaInicio,
       estado: programa.value.estado,
+      areaConocimiento: programa.value.areaConocimiento,
     }
     if (props.modoEdicion) {
       await http.patch(`${ENDPOINT}/${programa.value.id}`, body)
@@ -172,6 +180,15 @@ watch(
           :options="opcionesEstado"
           optionLabel="estados"
           optionValue="estados"
+        />
+      </div>
+      <div class="flex items-center gap-4 mb-4">
+        <label for="areaconocimiento" class="font-semibold w-3">Area Conocimineto</label>
+        <Select
+          v-model="programa.areaConocimiento"
+          :options="opcionesArea"
+          optionLabel="areas"
+          optionValue="areas"
         />
       </div>
       <div class="flex justify-end gap-2">

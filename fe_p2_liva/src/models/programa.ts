@@ -10,5 +10,6 @@ export interface Programa {
   costo: number
   fechaInicio: Date
   estado: string
+  areaConocimiento: string
   nivelAcademico: NivelAcademico
 }

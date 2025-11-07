@@ -3,7 +3,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { CreateProgramaDto } from './dto/create-programa.dto';
+import { CreateProgramaDto, ProgramaArea } from './dto/create-programa.dto';
 import { UpdateProgramaDto } from './dto/update-programa.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Programa } from './entities/programa.entity';
@@ -28,6 +28,15 @@ export class ProgramasService {
   }
 
   async findAll(parametro?: string): Promise<Programa[]> {
+    const whereCondition: any = {};
+
+    if (parametro) {
+      if (Object.values(ProgramaArea).includes(parametro as ProgramaArea)) {
+        whereCondition.areaConocimiento = parametro;
+      } else {
+        whereCondition.nombre = ILike(`%${parametro}%`);
+      }
+    }
     return this.programasRepository.find({
       where: { nombre: ILike(`%${parametro ?? ''}%`) },
       relations: { nivelAcademico: true },
@@ -39,7 +48,8 @@ export class ProgramasService {
         duracionMeses: true,
         costo: true,
         fechaInicio: true,
-        estado:true,
+        estado: true,
+        areaConocimiento: true,
         nivelAcademico: { id: true, nombre: true },
       },
       order: { nombre: 'ASC' },

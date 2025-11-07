@@ -15,17 +15,24 @@ const programasFiltrados = computed(() => {
   const termino = busqueda.value.toLowerCase()
   return programas.value.filter(
     (programa) =>
-      // Asegúrate de que todas las propiedades se conviertan a string y usen .includes()
       (programa.nombre ?? '').toLowerCase().includes(termino) ||
       (programa.descripcion ?? '').toLowerCase().includes(termino) ||
       (programa.estado ?? '').toLowerCase().includes(termino) ||
       (programa.version?.toString() ?? '').includes(termino) ||
       (programa.duracionMeses?.toString() ?? '').includes(termino) ||
-      (programa.costo?.toString() ?? '').includes(termino),
+      (programa.costo?.toString() ?? '').includes(termino) ||
+      (programa.areaConocimiento?.toString() ?? '').includes(termino),
   )
 })
+const props = defineProps<{
+  filtroArea: string | null
+}>()
 
 async function obtenerLista() {
+  let url = ENDPOINT
+  if (props.filtroArea) {
+    url = `${ENDPOINT}?area=${props.filtroArea}`
+  }
   programas.value = await http.get(ENDPOINT).then((response) => response.data)
 }
 
@@ -74,6 +81,7 @@ defineExpose({ obtenerLista })
           <th>Costo</th>
           <th>Fecha de Inicio</th>
           <th>Estado</th>
+          <th>Area Conocimiento</th>
           <th>Acciones</th>
         </tr>
       </thead>
@@ -87,6 +95,7 @@ defineExpose({ obtenerLista })
           <td>{{ programa.costo }}</td>
           <td>{{ programa.fechaInicio }}</td>
           <td>{{ programa.estado }}</td>
+          <td>{{ programa.areaConocimiento }}</td>
           <td>
             <Button icon="pi pi-pencil" aria-label="Editar" text @click="emitirEdicion(programa)" />
             <Button

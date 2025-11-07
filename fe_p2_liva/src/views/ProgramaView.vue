@@ -5,6 +5,7 @@ import type { Programa } from '@/models/programa'
 import Button from 'primevue/button'
 import { ref } from 'vue'
 
+const filtroAreaSeleccionada = ref(null)
 const mostrarDialog = ref(false)
 const programaListRef = ref<typeof ProgramaList | null>(null)
 const programaEdit = ref<any>(null)
@@ -36,7 +37,7 @@ function handleGuardar() {
   <div class="mx-2 mt-6 md:m-7">
     <h2>Programas</h2>
     <Button label="Crear Nuevo" icon="pi pi-plus" @click="handleCreate" />
-    <ProgramaList ref="programaListRef" @edit="handleEdit" />
+    <ProgramaList ref="programaListRef" :filtroArea="filtroAreaSeleccionada" @edit="handleEdit" />
     <ProgramaSave
       :mostrar="mostrarDialog"
       :programa="programaEdit"
